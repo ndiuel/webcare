@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://webcare.studio/sitemap.xml
+Sitemap: https://webcare.ng/sitemap.xml

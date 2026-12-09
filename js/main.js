@@ -7,27 +7,27 @@
 'use strict';
 
 const SITE = {
-  whatsappNumber: '15550000000', // digits only, with country code, no + or spaces
-  phoneDisplay: '+1 (555) 000-0000',
-  email: 'hello@webcare.studio',
+  whatsappNumber: '2348000000000', // digits only, with country code, no + or spaces
+  phoneDisplay: '+234 800 000 0000',
+  email: 'hello@webcare.ng',
   messages: {
-    assessment: "Hello WebCare, I'd like a free website review for my business.",
-    general: "Hello WebCare, I'd like to ask a question about your services.",
-    contact: "Hello WebCare, I'd like to discuss a website project.",
-    'service-development': "Hello WebCare, I'd like to discuss a website design and development project.",
-    'service-management': "Hello WebCare, I'd like to discuss ongoing website management.",
-    'service-maintenance': "Hello WebCare, I'd like to discuss website care and maintenance.",
+    assessment: "Hello WebCare, I'd like a free website assessment for my business.",
+    general: "Hello WebCare, I'd like to ask a question about your website services.",
+    contact: "Hello WebCare, I'd like to discuss a website project for my business.",
+    'service-development': "Hello WebCare, I'd like to discuss website development.",
+    'service-management': "Hello WebCare, I'd like to discuss website management.",
+    'service-maintenance': "Hello WebCare, I'd like to discuss website maintenance.",
     'service-hosting': "Hello WebCare, I'd like to discuss hosting and technical support.",
-    'pricing-basic': "Hello WebCare, I'm interested in the Launch Website package (from $950).",
-    'pricing-business': "Hello WebCare, I'm interested in the Business Website package (from $1,900).",
-    'pricing-advanced': "Hello WebCare, I'd like to discuss a Custom or E-commerce build (from $3,500).",
-    'pricing-payg': "Hello WebCare, I'd like to ask about ad-hoc website support ($85+ per task).",
-    'pricing-basic-maintenance': "Hello WebCare, I'd like to ask about the Essential Care plan ($149/month).",
-    'pricing-managed': "Hello WebCare, I'd like to ask about the Growth Care plan ($299/month).",
+    'pricing-basic': "Hello WebCare, I'm interested in the Basic Website package (from N75,000).",
+    'pricing-business': "Hello WebCare, I'm interested in the Business Website package (from N120,000).",
+    'pricing-advanced': "Hello WebCare, I'm interested in the Advanced Website package (from N180,000).",
+    'pricing-payg': "Hello WebCare, I'd like to ask about pay-as-you-need website support.",
+    'pricing-basic-maintenance': "Hello WebCare, I'd like to ask about the Basic Maintenance plan (N7,500/month).",
+    'pricing-managed': "Hello WebCare, I'd like to ask about the Managed Maintenance plan (N15,000/month).",
     'pricing-help': "Hello WebCare, I need help choosing the right website package.",
-    'work-examples': "Hello WebCare, I'd like to see examples of relevant website work.",
+    'work-examples': "Hello WebCare, I'd like to see examples of website work relevant to my business.",
     faq: "Hello WebCare, I have a question about your website services.",
-    'footer-cta': "Hello WebCare, I'd like to start a project.",
+    'footer-cta': "Hello WebCare, I'd like to start a conversation about my website.",
     footer: "Hello WebCare, I'd like to chat about my website.",
     floating: "Hello WebCare, I'd like to chat about my website."
   }
@@ -226,32 +226,13 @@ function initEnquiryForm() {
         return '';
       }
     },
-    email: {
-      input: document.getElementById('email'),
-      error: document.getElementById('email-error'),
-      validate(value) {
-        const trimmed = value.trim();
-        if (!trimmed) return 'Please enter your email address.';
-        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed)
-          ? ''
-          : 'Enter a valid email address.';
-      }
-    },
     business: {
       input: document.getElementById('business'),
       error: document.getElementById('business-error'),
-      validate() {
-        return '';
-      }
-    },
-    phone: {
-      input: document.getElementById('phone'),
-      error: document.getElementById('phone-error'),
       validate(value) {
-        const trimmed = value.trim();
-        if (!trimmed) return '';
-        const digits = trimmed.replace(/\D/g, '');
-        return digits.length >= 7 ? '' : 'Enter a valid phone number, or leave this blank.';
+        if (!value.trim()) return 'Please enter your business name.';
+        if (value.trim().length < 2) return 'Please check your business name.';
+        return '';
       }
     },
     service: {
@@ -262,18 +243,26 @@ function initEnquiryForm() {
         return '';
       }
     },
-    budget: {
-      input: document.getElementById('budget'),
-      error: document.getElementById('budget-error'),
-      validate() {
-        return '';
+    contact: {
+      input: document.getElementById('contact-detail'),
+      error: document.getElementById('contact-error'),
+      validate(value) {
+        const trimmed = value.trim();
+        if (!trimmed) return '';
+        if (trimmed.includes('@')) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed)
+            ? ''
+            : 'Enter a valid email address, or leave this blank.';
+        }
+        const digits = trimmed.replace(/\D/g, '');
+        return digits.length >= 7 ? '' : 'Enter a valid phone number, or leave this blank.';
       }
     },
     message: {
       input: document.getElementById('message'),
       error: document.getElementById('message-error'),
       validate(value) {
-        if (!value.trim()) return 'Please tell us about the project.';
+        if (!value.trim()) return 'Please tell us how we can help.';
         if (value.trim().length < 10) return 'Please add a little more detail (at least 10 characters).';
         return '';
       }
@@ -319,28 +308,22 @@ function initEnquiryForm() {
 
   const buildMessage = () => {
     const name = fields.name.input.value.trim();
-    const email = fields.email.input.value.trim();
     const business = fields.business.input.value.trim();
-    const phone = fields.phone.input.value.trim();
     const service = fields.service.input.value;
-    const budget = fields.budget.input.value;
+    const contact = fields.contact.input.value.trim();
     const message = fields.message.input.value.trim();
 
     const lines = [
-      'New project enquiry — WebCare',
+      'New website enquiry — WebCare',
       '',
       `Name: ${name}`,
-      `Email: ${email}`
+      `Business: ${business}`,
+      `Service: ${service}`
     ];
 
-    if (business) lines.push(`Company: ${business}`);
-    if (phone) lines.push(`WhatsApp / phone: ${phone}`);
+    if (contact) lines.push(`Email / phone: ${contact}`);
 
-    lines.push(`Service: ${service}`);
-
-    if (budget) lines.push(`Budget: ${budget}`);
-
-    lines.push('', 'Project details:', message);
+    lines.push('', 'Message:', message);
 
     return lines.join('\n');
   };
@@ -370,7 +353,7 @@ function initEnquiryForm() {
       status.replaceChildren();
 
       const text = document.createElement('span');
-      text.textContent = 'WhatsApp is opening with your project details ready to send. ';
+      text.textContent = 'WhatsApp is opening with your enquiry ready to send. ';
 
       const fallback = document.createElement('a');
       fallback.href = url;

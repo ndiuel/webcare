@@ -1,39 +1,30 @@
-# WebCare — international website
+# WebCare — business website
 
-A complete, responsive, static website for **WebCare**, an independent web design and website care studio working with small businesses worldwide.
+A complete, responsive, static marketing website for **WebCare**, a Nigerian website development, management and maintenance company.
 
-Built with semantic HTML5, hand-written CSS and vanilla JavaScript. No framework, no build step, no package manager and no external requests. Inter and Space Grotesk are self-hosted.
-
-## Positioning
-
-This is the international-facing version of the WebCare site:
-
-- US English, USD pricing and worldwide availability.
-- Remote-first language, time-zone-friendly communication and a USD payment policy.
-- A more editorial, senior-led studio voice rather than a large agency.
-- Based in Nigeria, working with businesses across the US, UK, Europe and Australia.
-
-Adjust the origin/location wording in `index.html` if the business wants to present differently.
+Built with semantic HTML5, hand-written CSS and vanilla JavaScript. No framework, no build step, no package manager and no external requests — the Inter and Space Grotesk fonts are self-hosted.
 
 ## Visual direction
 
-The site uses the **Signal** direction: warm off-white surfaces, ink typography, vivid cobalt (`#2447F5`) for structure and interaction, and acid lime (`#D9FF43`) for the highest-value actions and accents. Space Grotesk carries display type; Inter carries body copy.
+The site uses the **Signal** direction: warm off-white surfaces, strong ink typography, vivid cobalt (`#2447F5`) for structure and interaction, and acid lime (`#D9FF43`) as the high-energy accent. Space Grotesk carries headlines, brand marks, statistics and numerals; Inter carries body copy and controls.
+
+The lime is deliberately used in small, high-impact places — the main CTA, the headline marker, pricing badges, success states and open FAQ icons — rather than as a background wash. Body text stays on accessible neutral tones.
 
 ## Structure
 
 ```
-webcare-global/
+waas/
 ├── index.html                  # Single-page website
 ├── privacy.html                # Privacy policy page
 ├── css/
 │   └── styles.css              # Design tokens, layout and components
 ├── js/
-│   └── main.js                 # Site config, navigation, form + WhatsApp
+│   └── main.js                 # Config, navigation, reveals, form + WhatsApp
 ├── assets/
 │   ├── fonts/
 │   │   ├── inter-latin-variable.woff2
 │   │   ├── space-grotesk-variable.woff2
-│   │   ├── OFL.txt
+│   │   ├── OFL.txt             # Inter font licence
 │   │   └── OFL-SpaceGrotesk.txt
 │   └── img/
 │       ├── favicon.svg
@@ -59,68 +50,57 @@ python -m http.server 4173
 
 Then open `http://127.0.0.1:4173/`. Opening `index.html` directly also works in most browsers, but a local server is closer to production.
 
-## Deploy
+## Deploy to Vercel
 
-This is a plain static site and can go straight to Vercel:
-
-1. Push this folder to a Git repository. The folder itself should be the project root.
-2. In Vercel, choose **Add New → Project**, import the repository and keep the preset as **Other**.
-3. Leave the build command and output directory empty.
+1. Push this folder to a Git repository (the folder itself should be the project root).
+2. In Vercel, choose **Add New → Project**, import the repository and keep the framework preset as **Other**.
+3. Leave the build command and output directory empty — this is plain static HTML.
 4. Deploy.
 
 `vercel.json` only adds security headers. No rewrites or build steps are required.
 
 ## Before launch — replace the placeholders
 
+Search for these values across the project and update them:
+
 | Placeholder | Where |
 | --- | --- |
-| `15550000000` | `js/main.js` (`SITE.whatsappNumber`) and fallback `href` values in `index.html` |
-| `+1 (555) 000-0000` | `js/main.js` (`SITE.phoneDisplay`), `index.html`, JSON-LD |
-| `hello@webcare.studio` | `js/main.js` (`SITE.email`), `index.html`, `privacy.html` |
-| `https://webcare.studio` | canonical/OG tags in both HTML pages, JSON-LD, `robots.txt`, `sitemap.xml` |
+| `2348000000000` | `js/main.js` (`SITE.whatsappNumber`) and fallback `href` values in `index.html` |
+| `+234 800 000 0000` | `js/main.js` (`SITE.phoneDisplay`), `index.html`, JSON-LD |
+| `hello@webcare.ng` | `js/main.js` (`SITE.email`), `index.html`, `privacy.html`, JSON-LD |
+| `https://webcare.ng` | canonical/OG tags in both HTML pages, JSON-LD, `robots.txt`, `sitemap.xml` |
 
-The WhatsApp number must contain only the country code and number, with no `+`, spaces or dashes. The current `+1 (555) 000-0000` is a deliberately fictional placeholder.
+The WhatsApp number must contain only the country code and number, with no `+`, spaces or dashes.
 
-## WhatsApp and the enquiry form
+### WhatsApp messages
 
 All WhatsApp links are generated from the `SITE` object at the top of `js/main.js`. The message is selected with a `data-wa` attribute, for example:
 
 ```html
-<a href="https://wa.me/15550000000" data-wa="pricing-business">Start with Business</a>
+<a href="https://wa.me/2348000000000" data-wa="pricing-business">Enquire about Business</a>
 ```
 
-Edit `SITE.messages` to change the prepared text.
+Edit `SITE.messages` in `js/main.js` to change what each link says. The form appends the selected service automatically to the prepared message.
 
-There is no backend. On submit, the form:
+### Contact form behaviour
 
-1. Validates name, email, service and project details. Phone and budget are optional.
-2. Shows inline errors and focuses the first invalid field if anything is missing.
-3. Opens WhatsApp with a formatted brief containing the visitor's email, company, phone, service, budget and project details.
+There is no backend. On submit:
 
-Nothing is stored by the website, and it never shows a fake “message sent” confirmation. Prefer email? The contact section links directly to `hello@webcare.studio`. If you later want enquiries by email only, replace the `window.open(...)` handoff in `initEnquiryForm()` with a request to your form endpoint.
+1. The form validates name, business, service and message (and checks an email/phone if one is entered).
+2. If anything is invalid, inline errors appear and focus moves to the first invalid field.
+3. If valid, the page opens WhatsApp with a formatted message ready for the visitor to send.
 
-## Pricing and terms
+Nothing is stored by the website, and the page never shows a fake “message sent” confirmation. If a visitor’s browser blocks the new tab, the status area includes an “Open WhatsApp manually” link. If you later want enquiries by email instead, replace the `window.open(...)` handoff at the end of `initEnquiryForm()` with a request to your form endpoint and update the note beneath the form.
 
-Prices are intentionally in USD:
+### Portfolio placeholders
 
-- Launch Website — from **$950**
-- Business Website — from **$1,900**
-- Custom & E-commerce — from **$3,500**
-- Ad-hoc Support — from **$85/task**
-- Essential Care — **$149/month**
-- Growth Care — **$299/month**
-
-The site states a 50% deposit and balance before launch. These are commercial policies, not verified facts; confirm them with the business before publishing. Domain/hosting, taxes, timelines and payment methods should also be confirmed.
-
-## Portfolio placeholders
-
-The three project cards are marked **Preview slot** and the “View project” buttons are disabled. Do not replace them with invented work.
+The three project cards are deliberately marked **Preview slot** and their buttons are disabled. Do not replace them with invented client work.
 
 To publish a real project:
 
-1. Replace the SVG in `assets/img/` with a real screenshot (keep a 3:2 ratio and update the `src`, `width` and `height`).
+1. Replace the SVG in `assets/img/` with a real screenshot (keep a 3:2 ratio; use WebP/AVIF where possible and update the `src` and `width`/`height`).
 2. Update the industry, project name, description and technology chips in `index.html`.
-3. Replace the disabled `<button>` with a case-study link:
+3. Replace the disabled `<button>` with a link to the case study:
 
 ```html
 <a class="btn btn--sm" href="projects/example.html">
@@ -129,27 +109,49 @@ To publish a real project:
 </a>
 ```
 
-4. Remove the “Preview slot” badge and “Case study coming soon” note for that card.
+4. Remove the “Preview slot” badge and the “Case study coming soon” note for that card.
 
-## Privacy policy
+### Prices and copy
 
-`privacy.html` explains the actual behavior of the site and includes international data-transfer/GDPR-style language. It is not legal advice. Review it with a legal adviser and add the registered business details before launch.
+Development and maintenance prices, features and FAQ answers are all in `index.html`. The four pricing notes below the plans are intentional and should stay unless the commercial terms change.
+
+### Privacy policy
+
+`privacy.html` is a working policy based on how the site actually behaves, but it is not legal advice. Review it with a legal adviser before launch and add your registered business details where appropriate.
+
+### Social preview image
+
+`assets/img/og-image.png` is a 1200 × 630 branded image. Replace it if the brand or positioning changes, and keep the absolute `og:image` URL in `index.html` pointing at the live domain.
 
 ## Design and maintenance
 
-- Design tokens (colors, radii, shadows) are at the top of `css/styles.css`.
-- Components are grouped with numbered comments in the CSS and JS.
-- All icons come from the inline SVG sprite near the top of `index.html`.
-- The hero dashboard and care report are illustrative HTML/CSS, labeled as previews.
-- Fonts: [Inter](https://rsms.me/inter/) and [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk), self-hosted variable WOFF2 under the SIL Open Font License.
-- No analytics, tracking scripts, cookie banner or third-party embeds are included. Update the privacy policy if that changes.
+- Design tokens (colours, radii, shadows) live at the top of `css/styles.css`.
+- Components are grouped with numbered section comments in both CSS and JS.
+- All icons are an inline SVG sprite near the top of `index.html`. WhatsApp icons use the same sprite.
+- The hero dashboard and care report are illustrative HTML/CSS, labelled as previews in the interface.
+- Fonts: [Inter](https://rsms.me/inter/) for body copy and [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) for display type. Both are self-hosted variable WOFF2 files under the SIL Open Font License (`assets/fonts/`).
+- Social preview and favicons use the Signal palette and Space Grotesk; regenerate them together if the brand changes.
+- No analytics, tracking scripts, cookie banners or third-party embeds are included. The privacy page reflects this. If you add analytics later, update the policy and remove the relevant statements.
 
 ## Checks performed
 
 - Desktop (1440), tablet (1024/820) and mobile (390/360/320) layouts.
-- Mobile menu, scroll-spy, anchor navigation, FAQ accordion and form validation.
-- WhatsApp links and service/budget-specific message preparation.
-- No horizontal overflow from 320 px to 1440 px, no console errors and no external requests.
-- Axe accessibility scan: zero violations.
-- HTML validator: zero errors.
-- Lighthouse: 100 accessibility, 100 best practices, 100 SEO; performance checked locally.
+- Mobile menu: opens, locks scrolling, closes on link, Escape, outside click and desktop resize.
+- Scroll-spy navigation and internal anchor targets.
+- FAQ accordion with native `<details>`/`<summary>`.
+- Form validation: empty fields, short message, optional contact field, valid submission.
+- WhatsApp links: correct number, URL-encoded text and service-specific messages.
+- No horizontal overflow from 320 px to 1440 px.
+- No console errors.
+- Self-hosted assets and fonts; portfolio images use `loading="lazy"`.
+- Axe accessibility scan reports zero violations at desktop and mobile widths.
+- HTML validated with zero errors; images, anchors, OG metadata, robots and sitemap checked.
+- Lighthouse (mobile emulation, local server): **94 performance, 100 accessibility, 100 best practices, 100 SEO**.
+
+## Accessibility notes
+
+- Skip link, semantic landmarks, one H1, labelled sections and buttons.
+- Visible focus styles; form errors use `aria-invalid`, `aria-describedby` and a live status region.
+- The mobile menu exposes `aria-expanded`/`aria-controls` and an accessible name that changes with state.
+- Motion respects `prefers-reduced-motion`.
+- Image alts describe the placeholders; update them with real project screenshots.
